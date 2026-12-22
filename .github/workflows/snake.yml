@@ -24,7 +24,7 @@ jobs:
           github_user_name: nitishvofficial
           outputs: |
             dist/github-contribution-grid-snake.svg
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=%2339FF88&color_dots=%230B1511,%2300C853,%2339FF88,%23C7A64B
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=%23ffb257&color_dots=%230b0e17,%231b3a4b,%232f6f95,%237dd3fc,%23ffb257
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
