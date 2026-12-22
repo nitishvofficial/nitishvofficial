@@ -1,102 +1,121 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="Nitish Raj — Aspiring Applied AI Engineer, Software, Backend and Cloud">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 350" width="1200" height="350" role="img" aria-label="Nitish Raj — Applied AI Engineer · Software, Backend and Cloud">
   <defs>
     <linearGradient id="bg-dark" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#070B14"/>
-      <stop offset="55%" stop-color="#0C1426"/>
-      <stop offset="100%" stop-color="#070B14"/>
+      <stop offset="0%" stop-color="#050606"/>
+      <stop offset="50%" stop-color="#0C110D"/>
+      <stop offset="100%" stop-color="#050606"/>
     </linearGradient>
-    <radialGradient id="odinGlow-dark" cx="50%" cy="46%" r="48%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.26"/>
-      <stop offset="48%" stop-color="#EAB308" stop-opacity="0.07"/>
-      <stop offset="100%" stop-color="#070B14" stop-opacity="0"/>
+
+    <!-- Doomsday emerald mist bleeding from the flanks -->
+    <radialGradient id="doomLeft-dark" cx="8%" cy="55%" r="42%">
+      <stop offset="0%" stop-color="#1D761C" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#050606" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="goldLine-dark" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#EAB308" stop-opacity="0"/>
-      <stop offset="25%" stop-color="#EAB308" stop-opacity="0.85"/>
-      <stop offset="50%" stop-color="#7DD3FC" stop-opacity="0.95"/>
-      <stop offset="75%" stop-color="#EAB308" stop-opacity="0.85"/>
-      <stop offset="100%" stop-color="#EAB308" stop-opacity="0"/>
+    <radialGradient id="doomRight-dark" cx="92%" cy="45%" r="42%">
+      <stop offset="0%" stop-color="#1D761C" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#050606" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Thor Odinforce golden glow at the center -->
+    <radialGradient id="odinCenter-dark" cx="50%" cy="48%" r="36%">
+      <stop offset="0%" stop-color="#E6A928" stop-opacity="0.24"/>
+      <stop offset="52%" stop-color="#B07D37" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#050606" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Forged industrial silver text gradient -->
+    <linearGradient id="forgedText-dark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F2EFE6"/>
+      <stop offset="58%" stop-color="#B8B5AA"/>
+      <stop offset="100%" stop-color="#7E817A"/>
     </linearGradient>
-    <linearGradient id="nameGrad-dark" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#F1F5F9"/>
-      <stop offset="100%" stop-color="#CBD5E1"/>
+
+    <!-- Doomsday metallic bar with emerald undertone -->
+    <linearGradient id="barMetal-dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1D761C" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#2F9E3A" stop-opacity="0.75"/>
+      <stop offset="50%" stop-color="#E6A928" stop-opacity="0.95"/>
+      <stop offset="78%" stop-color="#2F9E3A" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#1D761C" stop-opacity="0"/>
     </linearGradient>
-    <filter id="glow-dark" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="3.5" result="b"/>
+
+    <filter id="goldGlow-dark" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.2" result="g"/>
       <feMerge>
-        <feMergeNode in="b"/>
+        <feMergeNode in="g"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
+    <filter id="doomEdge-dark" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#1D761C" flood-opacity="0.65"/>
+    </filter>
+
     <style>
       .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-      .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; }
-      .twinkle { animation: twinkle 4.6s ease-in-out infinite; }
-      .bolt-pulse { animation: boltPulse 5.2s ease-in-out infinite; }
-      .bolt-pulse-2 { animation: boltPulse 6.4s ease-in-out infinite 1.8s; }
-      .ring-spin { transform-origin: 600px 104px; animation: slowSpin 38s linear infinite; }
-      .drift { animation: drift 16s ease-in-out infinite; }
-      @keyframes twinkle { 0%, 100% { opacity: 0.18; } 50% { opacity: 0.72; } }
-      @keyframes boltPulse { 0%, 100% { opacity: 0.35; } 12% { opacity: 1; } 18% { opacity: 0.45; } 24% { opacity: 0.92; } 42% { opacity: 0.32; } }
-      @keyframes slowSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-      @keyframes drift { 0%, 100% { transform: translateX(-8px); } 50% { transform: translateX(8px); } }
-      @media (prefers-reduced-motion: reduce) {
-        * { animation: none !important; }
-      }
+      .title { font-family: 'Segoe UI', 'Arial Black', Roboto, Helvetica, Arial, sans-serif; }
+      .ember { animation: ember 5s ease-in-out infinite; }
+      .strike-a { animation: strike 6.2s ease-in-out infinite; }
+      .strike-b { animation: strike 7.4s ease-in-out infinite 2.4s; }
+      .ring { transform-origin: 600px 92px; animation: spin 46s linear infinite; }
+      @keyframes ember { 0%, 100% { opacity: 0.14; } 50% { opacity: 0.62; } }
+      @keyframes strike { 0%, 100% { opacity: 0.25; } 8% { opacity: 0.98; } 14% { opacity: 0.35; } 19% { opacity: 0.9; } 36% { opacity: 0.22; } }
+      @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
     </style>
   </defs>
 
-  <!-- Background -->
-  <rect width="1200" height="340" rx="14" fill="url(#bg-dark)"/>
-  <rect width="1200" height="340" rx="14" fill="url(#odinGlow-dark)"/>
+  <!-- Shadow black canvas + Doomsday emerald flank bleed + Odinforce core -->
+  <rect width="1200" height="350" rx="12" fill="url(#bg-dark)"/>
+  <rect width="1200" height="350" rx="12" fill="url(#doomLeft-dark)"/>
+  <rect width="1200" height="350" rx="12" fill="url(#doomRight-dark)"/>
+  <rect width="1200" height="350" rx="12" fill="url(#odinCenter-dark)"/>
 
-  <!-- Subtle storm cloud bands -->
-  <g class="drift" opacity="0.18">
-    <ellipse cx="260" cy="80" rx="260" ry="60" fill="#38BDF8"/>
-    <ellipse cx="960" cy="255" rx="280" ry="68" fill="#38BDF8"/>
-    <ellipse cx="600" cy="295" rx="340" ry="42" fill="#EAB308"/>
+  <!-- Subtle diagonal industrial hatch lines in corners -->
+  <g stroke="#585855" stroke-width="0.6" opacity="0.16">
+    <line x1="0" y1="90" x2="90" y2="0"/>
+    <line x1="0" y1="120" x2="120" y2="0"/>
+    <line x1="1200" y1="260" x2="1110" y2="350"/>
+    <line x1="1200" y1="230" x2="1080" y2="350"/>
   </g>
 
-  <!-- Starfield -->
-  <circle cx="63" cy="49" r="1.6" fill="#7DD3FC" opacity="0.45" class="twinkle" style="animation-delay:0.00s"/><circle cx="260" cy="138" r="1" fill="#E2E8F0" opacity="0.45" class="twinkle" style="animation-delay:0.37s"/><circle cx="457" cy="227" r="1" fill="#E2E8F0" opacity="0.45" class="twinkle" style="animation-delay:0.74s"/><circle cx="654" cy="316" r="1.6" fill="#E2E8F0" opacity="0.45" class="twinkle" style="animation-delay:1.11s"/><circle cx="851" cy="105" r="1" fill="#E2E8F0" opacity="0.45" class="twinkle" style="animation-delay:1.48s"/><circle cx="1048" cy="194" r="1" fill="#7DD3FC" opacity="0.45" class="twinkle" style="animation-delay:1.85s"/><circle cx="85" cy="283" r="1.6" fill="#E2E8F0" opacity="0.45" class="twinkle" style="animation-delay:2.22s"/><circle cx="282" cy="72" r="1" fill="#E2E8F0" opacity="0.45" class="twinkle" style="animation-delay:2.59s"/><circle cx="479" cy="161" r="1" fill="#E2E8F0" opacity="0.45" class="twinkle" style="animation-delay:2.96s"/><circle cx="676" cy="250" r="1.6" fill="#E2E8F0" opacity="0.45" class="twinkle" style="animation-delay:3.33s"/><circle cx="873" cy="39" r="1" fill="#7DD3FC" opacity="0.45" class="twinkle" style="animation-delay:3.70s"/><circle cx="1070" cy="128" r="1" fill="#E2E8F0" opacity="0.45" class="twinkle" style="animation-delay:0.07s"/><circle cx="107" cy="217" r="1.6" fill="#E2E8F0" opacity="0.45" class="twinkle" style="animation-delay:0.44s"/><circle cx="304" cy="306" r="1" fill="#E2E8F0" opacity="0.45" class="twinkle" style="animation-delay:0.81s"/><circle cx="501" cy="95" r="1" fill="#E2E8F0" opacity="0.45" class="twinkle" style="animation-delay:1.18s"/><circle cx="698" cy="184" r="1.6" fill="#7DD3FC" opacity="0.45" class="twinkle" style="animation-delay:1.55s"/><circle cx="895" cy="273" r="1" fill="#E2E8F0" opacity="0.45" class="twinkle" style="animation-delay:1.92s"/><circle cx="1092" cy="62" r="1" fill="#E2E8F0" opacity="0.45" class="twinkle" style="animation-delay:2.29s"/><circle cx="129" cy="151" r="1.6" fill="#E2E8F0" opacity="0.45" class="twinkle" style="animation-delay:2.66s"/><circle cx="326" cy="240" r="1" fill="#E2E8F0" opacity="0.45" class="twinkle" style="animation-delay:3.03s"/><circle cx="523" cy="29" r="1" fill="#7DD3FC" opacity="0.45" class="twinkle" style="animation-delay:3.40s"/><circle cx="720" cy="118" r="1.6" fill="#E2E8F0" opacity="0.45" class="twinkle" style="animation-delay:3.77s"/><circle cx="917" cy="207" r="1" fill="#E2E8F0" opacity="0.45" class="twinkle" style="animation-delay:0.14s"/><circle cx="1114" cy="296" r="1" fill="#E2E8F0" opacity="0.45" class="twinkle" style="animation-delay:0.51s"/><circle cx="151" cy="85" r="1.6" fill="#E2E8F0" opacity="0.45" class="twinkle" style="animation-delay:0.88s"/><circle cx="348" cy="174" r="1" fill="#7DD3FC" opacity="0.45" class="twinkle" style="animation-delay:1.25s"/><circle cx="545" cy="263" r="1" fill="#E2E8F0" opacity="0.45" class="twinkle" style="animation-delay:1.62s"/><circle cx="742" cy="52" r="1.6" fill="#E2E8F0" opacity="0.45" class="twinkle" style="animation-delay:1.99s"/><circle cx="939" cy="141" r="1" fill="#E2E8F0" opacity="0.45" class="twinkle" style="animation-delay:2.36s"/><circle cx="1136" cy="230" r="1" fill="#E2E8F0" opacity="0.45" class="twinkle" style="animation-delay:2.73s"/><circle cx="173" cy="319" r="1.6" fill="#7DD3FC" opacity="0.45" class="twinkle" style="animation-delay:3.10s"/><circle cx="370" cy="108" r="1" fill="#E2E8F0" opacity="0.45" class="twinkle" style="animation-delay:3.47s"/><circle cx="567" cy="197" r="1" fill="#E2E8F0" opacity="0.45" class="twinkle" style="animation-delay:3.84s"/><circle cx="764" cy="286" r="1.6" fill="#E2E8F0" opacity="0.45" class="twinkle" style="animation-delay:0.21s"/><circle cx="961" cy="75" r="1" fill="#E2E8F0" opacity="0.45" class="twinkle" style="animation-delay:0.58s"/><circle cx="1158" cy="164" r="1" fill="#7DD3FC" opacity="0.45" class="twinkle" style="animation-delay:0.95s"/><circle cx="195" cy="253" r="1.6" fill="#E2E8F0" opacity="0.45" class="twinkle" style="animation-delay:1.32s"/><circle cx="392" cy="42" r="1" fill="#E2E8F0" opacity="0.45" class="twinkle" style="animation-delay:1.69s"/><circle cx="589" cy="131" r="1" fill="#E2E8F0" opacity="0.45" class="twinkle" style="animation-delay:2.06s"/><circle cx="786" cy="220" r="1.6" fill="#E2E8F0" opacity="0.45" class="twinkle" style="animation-delay:2.43s"/><circle cx="983" cy="309" r="1" fill="#7DD3FC" opacity="0.45" class="twinkle" style="animation-delay:2.80s"/><circle cx="20" cy="98" r="1" fill="#E2E8F0" opacity="0.45" class="twinkle" style="animation-delay:3.17s"/>
+  <circle cx="89" cy="71" r="1.5" fill="#FDE047" opacity="0.45" class="ember" style="animation-delay:0.00s"/><circle cx="300" cy="168" r="0.9" fill="#585855" opacity="0.45" class="ember" style="animation-delay:0.43s"/><circle cx="511" cy="265" r="0.9" fill="#2F9E3A" opacity="0.45" class="ember" style="animation-delay:0.86s"/><circle cx="722" cy="82" r="0.9" fill="#FDE047" opacity="0.45" class="ember" style="animation-delay:1.29s"/><circle cx="933" cy="179" r="1.5" fill="#2F9E3A" opacity="0.45" class="ember" style="animation-delay:1.72s"/><circle cx="1144" cy="276" r="0.9" fill="#585855" opacity="0.45" class="ember" style="animation-delay:2.15s"/><circle cx="215" cy="93" r="0.9" fill="#FDE047" opacity="0.45" class="ember" style="animation-delay:2.58s"/><circle cx="426" cy="190" r="0.9" fill="#585855" opacity="0.45" class="ember" style="animation-delay:3.01s"/><circle cx="637" cy="287" r="1.5" fill="#2F9E3A" opacity="0.45" class="ember" style="animation-delay:3.44s"/><circle cx="848" cy="104" r="0.9" fill="#FDE047" opacity="0.45" class="ember" style="animation-delay:3.87s"/><circle cx="1059" cy="201" r="0.9" fill="#2F9E3A" opacity="0.45" class="ember" style="animation-delay:4.30s"/><circle cx="130" cy="298" r="0.9" fill="#585855" opacity="0.45" class="ember" style="animation-delay:0.23s"/><circle cx="341" cy="115" r="1.5" fill="#FDE047" opacity="0.45" class="ember" style="animation-delay:0.66s"/><circle cx="552" cy="212" r="0.9" fill="#585855" opacity="0.45" class="ember" style="animation-delay:1.09s"/><circle cx="763" cy="309" r="0.9" fill="#2F9E3A" opacity="0.45" class="ember" style="animation-delay:1.52s"/><circle cx="974" cy="126" r="0.9" fill="#FDE047" opacity="0.45" class="ember" style="animation-delay:1.95s"/><circle cx="45" cy="223" r="1.5" fill="#2F9E3A" opacity="0.45" class="ember" style="animation-delay:2.38s"/><circle cx="256" cy="40" r="0.9" fill="#585855" opacity="0.45" class="ember" style="animation-delay:2.81s"/><circle cx="467" cy="137" r="0.9" fill="#FDE047" opacity="0.45" class="ember" style="animation-delay:3.24s"/><circle cx="678" cy="234" r="0.9" fill="#585855" opacity="0.45" class="ember" style="animation-delay:3.67s"/><circle cx="889" cy="51" r="1.5" fill="#2F9E3A" opacity="0.45" class="ember" style="animation-delay:4.10s"/><circle cx="1100" cy="148" r="0.9" fill="#FDE047" opacity="0.45" class="ember" style="animation-delay:0.03s"/><circle cx="171" cy="245" r="0.9" fill="#2F9E3A" opacity="0.45" class="ember" style="animation-delay:0.46s"/><circle cx="382" cy="62" r="0.9" fill="#585855" opacity="0.45" class="ember" style="animation-delay:0.89s"/><circle cx="593" cy="159" r="1.5" fill="#FDE047" opacity="0.45" class="ember" style="animation-delay:1.32s"/><circle cx="804" cy="256" r="0.9" fill="#585855" opacity="0.45" class="ember" style="animation-delay:1.75s"/><circle cx="1015" cy="73" r="0.9" fill="#2F9E3A" opacity="0.45" class="ember" style="animation-delay:2.18s"/><circle cx="86" cy="170" r="0.9" fill="#FDE047" opacity="0.45" class="ember" style="animation-delay:2.61s"/><circle cx="297" cy="267" r="1.5" fill="#2F9E3A" opacity="0.45" class="ember" style="animation-delay:3.04s"/><circle cx="508" cy="84" r="0.9" fill="#585855" opacity="0.45" class="ember" style="animation-delay:3.47s"/><circle cx="719" cy="181" r="0.9" fill="#FDE047" opacity="0.45" class="ember" style="animation-delay:3.90s"/><circle cx="930" cy="278" r="0.9" fill="#585855" opacity="0.45" class="ember" style="animation-delay:4.33s"/><circle cx="1141" cy="95" r="1.5" fill="#2F9E3A" opacity="0.45" class="ember" style="animation-delay:0.26s"/><circle cx="212" cy="192" r="0.9" fill="#FDE047" opacity="0.45" class="ember" style="animation-delay:0.69s"/>
 
-  <!-- Minimal Odinforce lightning arcs (left & right flanking, tasteful) -->
-  <g filter="url(#glow-dark)">
-    <path d="M 118 0 L 146 66 L 128 76 L 168 148 L 144 156 L 182 224" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="bolt-pulse"/>
-    <path d="M 1084 0 L 1052 74 L 1072 82 L 1030 162 L 1056 170 L 1018 238" fill="none" stroke="#7DD3FC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="bolt-pulse-2"/>
-    <path d="M 146 66 L 194 102" fill="none" stroke="#7DD3FC" stroke-width="1" opacity="0.55" class="bolt-pulse"/>
-    <path d="M 1052 74 L 1004 108" fill="none" stroke="#38BDF8" stroke-width="1" opacity="0.55" class="bolt-pulse-2"/>
+  <!-- Thor's Odinforce Golden Lightning arcs piercing Doom's emerald mist -->
+  <g filter="url(#goldGlow-dark)">
+    <path d="M 104 0 L 136 74 L 116 84 L 160 162 L 138 172 L 178 248" fill="none" stroke="#FDE047" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="strike-a"/>
+    <path d="M 136 74 L 184 114" fill="none" stroke="#E6A928" stroke-width="1.1" opacity="0.6" class="strike-a"/>
+    <path d="M 1096 0 L 1062 78 L 1084 88 L 1038 170 L 1060 180 L 1022 256" fill="none" stroke="#E6A928" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="strike-b"/>
+    <path d="M 1062 78 L 1014 118" fill="none" stroke="#FDE047" stroke-width="1.1" opacity="0.6" class="strike-b"/>
   </g>
 
-  <!-- Subtle geometric frame & corner brackets (Asgardian runic gold) -->
-  <rect x="14" y="14" width="1172" height="312" rx="10" fill="none" stroke="#1E2D45" stroke-width="1.2"/>
-  <path d="M 14 48 L 14 24 Q 14 14 24 14 L 54 14" fill="none" stroke="#EAB308" stroke-width="2"/>
-  <path d="M 1146 14 L 1176 14 Q 1186 14 1186 24 L 1186 48" fill="none" stroke="#EAB308" stroke-width="2"/>
-  <path d="M 14 292 L 14 316 Q 14 326 24 326 L 54 326" fill="none" stroke="#EAB308" stroke-width="2"/>
-  <path d="M 1146 326 L 1176 326 Q 1186 326 1186 316 L 1186 292" fill="none" stroke="#EAB308" stroke-width="2"/>
+  <!-- Forged armor frame & Doomsday corner brackets -->
+  <rect x="14" y="14" width="1172" height="322" rx="8" fill="none" stroke="#2B332D" stroke-width="1.2"/>
+  <path d="M 14 48 L 14 22 Q 14 14 22 14 L 54 14" fill="none" stroke="#2F9E3A" stroke-width="2.2"/>
+  <path d="M 1146 14 L 1178 14 Q 1186 14 1186 22 L 1186 48" fill="none" stroke="#2F9E3A" stroke-width="2.2"/>
+  <path d="M 14 302 L 14 328 Q 14 336 22 336 L 54 336" fill="none" stroke="#E6A928" stroke-width="2"/>
+  <path d="M 1146 336 L 1178 336 Q 1186 336 1186 328 L 1186 302" fill="none" stroke="#E6A928" stroke-width="2"/>
 
-  <!-- Top metadata bar -->
-  <text x="52" y="46" class="mono" font-size="11" letter-spacing="2.2" fill="#94A3B8">GITHUB // <tspan fill="#38BDF8">NITISHVOFFICIAL</tspan></text>
-  <text x="1148" y="46" text-anchor="end" class="mono" font-size="11" letter-spacing="2.2" fill="#94A3B8">ODINFORCE // <tspan fill="#EAB308">B.TECH '27</tspan></text>
+  <!-- Top command ticks -->
+  <text x="52" y="44" class="mono" font-size="10.5" letter-spacing="2.4" fill="#8A8D86">GITHUB // <tspan fill="#F2EFE6">NITISHVOFFICIAL</tspan></text>
+  <text x="1148" y="44" text-anchor="end" class="mono" font-size="10.5" letter-spacing="2.4" fill="#8A8D86">DOOMSDAY <tspan fill="#E6A928">×</tspan> <tspan fill="#2F9E3A">ODINFORCE</tspan></text>
 
-  <!-- Center Geometric Runic Emblem + Lightning Bolt -->
+  <!-- Central Armored Rune Crest + Golden Lightning Bolt -->
   <g>
-    <circle cx="600" cy="104" r="36" fill="none" stroke="#EAB308" stroke-width="1" stroke-dasharray="4 6" opacity="0.7" class="ring-spin"/>
-    <polygon points="600,66 634,104 600,142 566,104" fill="#0B1222" stroke="#EAB308" stroke-width="1.8"/>
-    <polygon points="600,74 626,104 600,134 574,104" fill="none" stroke="#38BDF8" stroke-width="1" opacity="0.65"/>
-    <path d="M 604 83 L 591 106 L 601 106 L 595 125 L 610 100 L 600 100 Z" fill="#7DD3FC" filter="url(#glow-dark)"/>
+    <circle cx="600" cy="92" r="34" fill="none" stroke="#2F9E3A" stroke-width="1" stroke-dasharray="3 6" opacity="0.7" class="ring"/>
+    <polygon points="600,56 632,92 600,128 568,92" fill="#0A0E0B" stroke="#585855" stroke-width="1.8"/>
+    <polygon points="600,64 624,92 600,120 576,92" fill="none" stroke="#E6A928" stroke-width="1.1" opacity="0.8"/>
+    <path d="M 604 71 L 591 94 L 601 94 L 595 113 L 610 88 L 600 88 Z" fill="#FDE047" filter="url(#goldGlow-dark)"/>
   </g>
 
-  <!-- Name -->
-  <text x="600" y="206" text-anchor="middle" class="sans" font-size="56" font-weight="800" letter-spacing="10" fill="url(#nameGrad-dark)">NITISH RAJ</text>
+  <!-- Forged metallic uppercase name with subtle Doomsday emerald undertone -->
+  <text x="600" y="198" text-anchor="middle" class="title" font-size="60" font-weight="900" letter-spacing="12" fill="url(#forgedText-dark)" stroke="#585855" stroke-width="0.6" filter="url(#doomEdge-dark)">NITISH RAJ</text>
 
-  <!-- Accent energy bar -->
-  <rect x="330" y="224" width="540" height="2" rx="1" fill="url(#goldLine-dark)"/>
+  <!-- Metallic sandwich bars around tracked subtitle (classic Doomsday title treatment) -->
+  <rect x="270" y="218" width="660" height="1.8" rx="1" fill="url(#barMetal-dark)"/>
+  <text x="600" y="247" text-anchor="middle" class="mono" font-size="14" font-weight="600" letter-spacing="5" fill="#E6A928">APPLIED AI ENGINEER</text>
+  <rect x="270" y="261" width="660" height="1.8" rx="1" fill="url(#barMetal-dark)"/>
 
-  <!-- Role Subtitle -->
-  <text x="600" y="258" text-anchor="middle" class="mono" font-size="14" letter-spacing="3" fill="#38BDF8">ASPIRING APPLIED AI ENGINEER</text>
-  <text x="600" y="284" text-anchor="middle" class="mono" font-size="12" letter-spacing="2.2" fill="#94A3B8">SOFTWARE DEVELOPMENT  ·  BACKEND ENGINEERING  ·  CLOUD COMPUTING</text>
-
-  <!-- Bottom subtle tag -->
-  <text x="600" y="312" text-anchor="middle" class="mono" font-size="10.5" letter-spacing="2" fill="#FDE047" opacity="0.85">VIGNAN'S INSTITUTE OF INFORMATION TECHNOLOGY  ·  CSE (DATA SCIENCE)</text>
+  <!-- Disciplines & college -->
+  <text x="600" y="290" text-anchor="middle" class="mono" font-size="11.5" letter-spacing="2.6" fill="#B8B5AA">SOFTWARE DEVELOPMENT  ·  BACKEND ENGINEERING  ·  CLOUD COMPUTING</text>
+  <text x="600" y="316" text-anchor="middle" class="mono" font-size="10" letter-spacing="2" fill="#8A8D86">B.TECH CSE (DATA SCIENCE) '27  ·  VIGNAN'S INSTITUTE OF INFORMATION TECHNOLOGY</text>
 </svg>

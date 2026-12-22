@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 24" width="1200" height="24">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 22" width="1200" height="22">
   <defs>
-    <linearGradient id="d-dark" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
-      <stop offset="35%" stop-color="#38BDF8" stop-opacity="0.55"/>
-      <stop offset="50%" stop-color="#EAB308" stop-opacity="0.95"/>
-      <stop offset="65%" stop-color="#38BDF8" stop-opacity="0.55"/>
-      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    <linearGradient id="dd-dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#585855" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#1D761C" stop-opacity="0.75"/>
+      <stop offset="50%" stop-color="#E6A928" stop-opacity="0.95"/>
+      <stop offset="72%" stop-color="#1D761C" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#585855" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  <rect x="40" y="11" width="1120" height="2" rx="1" fill="url(#d-dark)"/>
-  <polygon points="600,4 608,12 600,20 592,12" fill="#EAB308"/>
-  <polygon points="600,8 604,12 600,16 596,12" fill="#38BDF8"/>
+  <rect x="40" y="10" width="1120" height="1.8" fill="url(#dd-dark)"/>
+  <polygon points="600,3 608,11 600,19 592,11" fill="#E6A928"/>
+  <polygon points="600,7 604,11 600,15 596,11" fill="#1D761C"/>
 </svg>
