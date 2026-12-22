@@ -1,24 +1,51 @@
-// Telemetry card for the profile README, built only from public GitHub data.
-// Runs daily in .github/workflows/telemetry.yml. No dependencies (Node 20+).
+// Compact dual-theme GitHub telemetry strip built solely from public GitHub data.
+// Runs daily in .github/workflows/telemetry.yml. Zero external dependencies (Node 20+).
 import fs from 'node:fs';
+import path from 'node:path';
 
 const USER = process.env.PROFILE_USER || 'nitishvofficial';
 const TOKEN = process.env.GITHUB_TOKEN || '';
-const OUT = process.env.OUT || 'assets/telemetry.svg';
+const OUT_DIR = process.env.OUT_DIR || 'assets';
 
-const C = {
-  bg: '#07090A', panel2: '#101713', line: '#1E2722', line2: '#2A352E',
-  steel: '#D6D8D0', steel2: '#A9ADA4', muted: '#727A73',
-  doom: '#1E7A36', doomHi: '#34B356', gold: '#F0B43C', goldHi: '#FFD86E',
-};
-const SANS = "'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif";
-const MONO = "'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, Menlo, monospace";
-const LEVEL = ['#131A16', '#1A4A28', '#24733A', '#B8892C', '#FFD86E'];
+const SANS = "'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif";
+const MONO = "'Cascadia Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-const headers = { 'User-Agent': 'profile-telemetry', Accept: 'application/vnd.github+json', ...(TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {}) };
+const THEMES = {
+  dark: {
+    fg: '#E6EDF3',
+    sub: '#9AA3AB',
+    muted: '#6E7681',
+    rule: '#21262D',
+    gold: '#E6BF5C',
+    goldHi: '#F4D57D',
+    doom: '#1E7A36',
+    doomHi: '#34B356',
+    other: '#484F58',
+    levels: ['#161B22', '#173A22', '#1F6A34', '#A37A20', '#E6BF5C'],
+  },
+  light: {
+    fg: '#1F2328',
+    sub: '#57606A',
+    muted: '#6E7781',
+    rule: '#D8DEE4',
+    gold: '#9A6700',
+    goldHi: '#BF8700',
+    doom: '#1A7F37',
+    doomHi: '#2DA44E',
+    other: '#8C959F',
+    levels: ['#EBEDF0', '#ACEEBB', '#4AC26B', '#D4A72C', '#9A6700'],
+  },
+};
 
-async function contributions() {
+const headers = {
+  'User-Agent': 'profile-telemetry',
+  Accept: 'application/vnd.github+json',
+  ...(TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {}),
+};
+
+async function fetchContributions() {
   const html = await (await fetch(`https://github.com/users/${USER}/contributions`, { headers: { 'User-Agent': 'profile-telemetry' } })).text();
   const cells = {};
   for (const m of html.matchAll(/<td[^>]*>/g)) {
@@ -36,8 +63,9 @@ async function contributions() {
   return Object.values(cells).sort((a, b) => a.date.localeCompare(b.date));
 }
 
-async function repos() {
+async function fetchRepos() {
   const list = await (await fetch(`https://api.github.com/users/${USER}/repos?per_page=100&type=owner`, { headers })).json();
+  if (!Array.isArray(list)) throw new Error('Unexpected GitHub API response');
   const own = list.filter((r) => !r.fork && r.name.toLowerCase() !== USER.toLowerCase());
   const bytes = new Map();
   for (const r of own) {
@@ -47,8 +75,106 @@ async function repos() {
   return { count: own.length, bytes };
 }
 
-const days = await contributions();
-const { count: repoCount, bytes } = await repos();
+function render(themeName, data) {
+  const t = THEMES[themeName];
+  const { days, total, active, best, repoCount, top, updated } = data;
+  const W = 1200;
+  const H = 178;
+
+  // Compact 53-week grid on the left (transparent background so it sits seamlessly on GitHub)
+  const CELL = 10.5;
+  const GAP = 3;
+  const GX = 0;
+  const GY = 42;
+  const first = days[0] ? new Date(days[0].date + 'T00:00:00Z').getUTCDay() : 0;
+
+  let grid = '';
+  let monthLabels = '';
+  let lastMonth = -1;
+  let lastLabelX = -999;
+  days.forEach((d, i) => {
+    const idx = i + first;
+    const col = Math.floor(idx / 7);
+    const row = idx % 7;
+    const x = GX + col * (CELL + GAP);
+    const y = GY + row * (CELL + GAP);
+    grid += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${CELL}" height="${CELL}" rx="2" fill="${t.levels[Math.min(4, d.level)]}"><title>${d.date}: ${d.count}</title></rect>`;
+    const m = new Date(d.date + 'T00:00:00Z').getUTCMonth();
+    if (row === 0 && m !== lastMonth && col < 51 && x - lastLabelX >= 30) {
+      lastMonth = m;
+      lastLabelX = x;
+      monthLabels += `<text x="${x.toFixed(1)}" y="${GY - 9}" font-family="${MONO}" font-size="9.5" fill="${t.muted}">${MONTHS[m]}</text>`;
+    }
+  });
+
+  // Calm single-line stats directly beneath heatmap (no giant glowing box)
+  const summaryY = GY + 7 * (CELL + GAP) + 22;
+  const statLine = [
+    [String(total.toLocaleString('en-US')), 'contributions (12m)'],
+    [String(active), 'active days'],
+    [`${best}d`, 'longest streak'],
+    [String(repoCount), 'public repos'],
+  ];
+  let sx = 0;
+  let statsSvg = '';
+  for (const [val, label] of statLine) {
+    statsSvg += `<text x="${sx}" y="${summaryY}" font-family="${MONO}" font-size="11.5" fill="${t.sub}"><tspan font-weight="600" fill="${t.fg}">${esc(val)}</tspan> ${esc(label)}</text>`;
+    sx += val.length * 7.2 + label.length * 6.9 + 26;
+  }
+
+  // Right column: Language breakdown bar + clean compact 2-column legend
+  const DX = 758;
+  const LX = 788;
+  const LW = W - LX;
+  const palette = [t.gold, t.doomHi, t.goldHi, t.doom, t.other];
+
+  let bx = LX;
+  let barSvg = '';
+  let legendSvg = '';
+  top.forEach(([name, frac], i) => {
+    const segW = Math.max(3, frac * LW);
+    barSvg += `<rect x="${bx.toFixed(1)}" y="${GY + 10}" width="${segW.toFixed(1)}" height="9" fill="${palette[i] || t.other}"/>`;
+    bx += segW;
+
+    const col = i % 2;
+    const row = Math.floor(i / 2);
+    const colW = (LW - 28) / 2;
+    const lx = LX + col * (colW + 28);
+    const ly = GY + 46 + row * 24;
+    legendSvg += `<circle cx="${lx + 4}" cy="${ly - 4}" r="3.5" fill="${palette[i] || t.other}"/>` +
+      `<text x="${lx + 14}" y="${ly}" font-family="${SANS}" font-size="12.5" fill="${t.fg}">${esc(name)}</text>` +
+      `<text x="${lx + colW}" y="${ly}" text-anchor="end" font-family="${MONO}" font-size="11" fill="${t.muted}">${(frac * 100).toFixed(1)}%</text>`;
+  });
+
+  const alt = `Public GitHub activity for ${USER}: ${total} contributions, ${active} active days, ${best}-day longest streak, ${repoCount} owned public repositories. Top languages by bytes: ${top.map(([n, f]) => `${n} ${(f * 100).toFixed(1)}%`).join(', ')}.`;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(alt)}">
+  <defs>
+    <clipPath id="langbar-${themeName}">
+      <rect x="${LX}" y="${GY + 10}" width="${LW}" height="9" rx="4.5"/>
+    </clipPath>
+  </defs>
+
+  <text x="0" y="16" font-family="${MONO}" font-size="10.5" letter-spacing="1.8" fill="${t.muted}">CONTRIBUTION ACTIVITY</text>
+  <text x="${DX - 26}" y="16" text-anchor="end" font-family="${MONO}" font-size="9.5" letter-spacing="1" fill="${t.muted}">UPDATED ${updated}</text>
+
+  ${monthLabels}
+  ${grid}
+  ${statsSvg}
+
+  <line x1="${DX}" y1="12" x2="${DX}" y2="${H - 18}" stroke="${t.rule}" stroke-width="1"/>
+
+  <text x="${LX}" y="16" font-family="${MONO}" font-size="10.5" letter-spacing="1.8" fill="${t.muted}">LANGUAGES · BY BYTES</text>
+  <g clip-path="url(#langbar-${themeName})">
+    ${barSvg}
+  </g>
+  ${legendSvg}
+  <text x="${LX}" y="${summaryY}" font-family="${MONO}" font-size="10" fill="${t.muted}">Public non-fork repositories · refreshed daily</text>
+</svg>`;
+}
+
+const days = await fetchContributions();
+const { count: repoCount, bytes } = await fetchRepos();
 const total = days.reduce((s, d) => s + d.count, 0);
 const active = days.filter((d) => d.count > 0).length;
 let best = 0;
@@ -63,83 +189,9 @@ const top = langs.slice(0, 4).map(([n, b]) => [n, b / totalBytes]);
 const other = 1 - top.reduce((s, [, f]) => s + f, 0);
 if (other > 0.005) top.push(['Other', other]);
 
-// ---------- draw
-const W = 1200;
-const H = 330;
-const CELL = 11;
-const GAP = 3;
-const GX = 56;
-const GY = 118;
-const first = days[0] ? new Date(days[0].date + 'T00:00:00Z').getUTCDay() : 0;
-let grid = '';
-let monthLabels = '';
-let lastMonth = -1;
-days.forEach((d, i) => {
-  const idx = i + first;
-  const col = Math.floor(idx / 7);
-  const row = idx % 7;
-  const x = GX + col * (CELL + GAP);
-  const y = GY + row * (CELL + GAP);
-  grid += `<rect x="${x}" y="${y}" width="${CELL}" height="${CELL}" rx="2.5" fill="${LEVEL[Math.min(4, d.level)]}"${d.level >= 3 ? ' class="hot"' : ''}><title>${d.date}: ${d.count}</title></rect>`;
-  const month = new Date(d.date + 'T00:00:00Z').getUTCMonth();
-  if (row === 0 && month !== lastMonth) {
-    lastMonth = month;
-    monthLabels += `<text x="${x}" y="${GY - 10}" font-family="${MONO}" font-size="10" fill="${C.muted}">${['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'][month]}</text>`;
-  }
-});
-const gridRight = GX + 54 * (CELL + GAP);
+const data = { days, total, active, best, repoCount, top, updated: new Date().toISOString().slice(0, 10) };
 
-const stats = [
-  [total.toLocaleString('en-US'), 'CONTRIBUTIONS', 'last 12 months'],
-  [String(active), 'ACTIVE DAYS', 'last 12 months'],
-  [String(best), 'LONGEST STREAK', best === 1 ? 'day' : 'days'],
-  [String(repoCount), 'PUBLIC REPOS', 'owned, non-fork'],
-];
-let statSvg = '';
-stats.forEach(([v, k, sub], i) => {
-  const x = 56 + i * 150;
-  statSvg += `<text x="${x}" y="${GY + 152}" font-family="${SANS}" font-size="34" font-weight="800" fill="${i === 0 ? C.goldHi : C.steel}">${esc(v)}</text>
-  <text x="${x}" y="${GY + 174}" font-family="${MONO}" font-size="10.5" letter-spacing="1.5" fill="${C.steel2}">${k}</text>
-  <text x="${x}" y="${GY + 190}" font-family="${MONO}" font-size="10" fill="${C.muted}">${sub}</text>`;
-});
-
-const BX = 860;
-const BW = 284;
-const palette = [C.goldHi, C.gold, C.doomHi, C.doom, '#4A524C'];
-let bar = '';
-let legend = '';
-let bx = BX;
-top.forEach(([n, f], i) => {
-  const w = Math.max(2, f * BW);
-  bar += `<rect x="${bx}" y="${GY + 14}" width="${w}" height="10" fill="${palette[i]}"/>`;
-  bx += w;
-  const ly = GY + 54 + i * 28;
-  legend += `<rect x="${BX}" y="${ly - 9}" width="10" height="10" rx="2" fill="${palette[i]}"/>
-  <text x="${BX + 20}" y="${ly}" font-family="${SANS}" font-size="14" fill="${C.steel}">${esc(n)}</text>
-  <text x="${BX + BW}" y="${ly}" text-anchor="end" font-family="${MONO}" font-size="12" fill="${C.steel2}">${(f * 100).toFixed(1)}%</text>`;
-});
-const updated = new Date().toISOString().slice(0, 10);
-
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(`GitHub telemetry for ${USER}: ${total} contributions and ${active} active days in the last 12 months, longest streak ${best} ${best === 1 ? 'day' : 'days'}, ${repoCount} public repositories. Languages by bytes: ${top.map(([n, f]) => `${n} ${(f * 100).toFixed(1)}%`).join(', ')}.`)}">
-<defs>
-  <radialGradient id="g" cx="0%" cy="100%" r="70%"><stop offset="0%" stop-color="${C.doom}" stop-opacity="0.25"/><stop offset="100%" stop-color="${C.bg}" stop-opacity="0"/></radialGradient>
-  <clipPath id="bar"><rect x="${BX}" y="${GY + 14}" width="${BW}" height="10" rx="5"/></clipPath>
-  <style>.hot { animation: hot 3.6s ease-in-out infinite; } @keyframes hot { 0%,100% { opacity: 0.75; } 50% { opacity: 1; } } @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }</style>
-</defs>
-<rect width="${W}" height="${H}" rx="18" fill="${C.bg}"/>
-<rect width="${W}" height="${H}" rx="18" fill="url(#g)"/>
-<rect x="12" y="12" width="${W - 24}" height="${H - 24}" rx="12" fill="none" stroke="${C.line2}"/>
-<text x="56" y="66" font-family="${SANS}" font-size="28" font-weight="800" letter-spacing="1" fill="${C.steel}">Telemetry</text>
-<text x="${W - 56}" y="64" text-anchor="end" font-family="${MONO}" font-size="11" letter-spacing="1.5" fill="${C.muted}">PUBLIC GITHUB DATA · UPDATED ${updated}</text>
-${monthLabels}
-${grid}
-${statSvg}
-<line x1="${gridRight + 22}" y1="${GY - 6}" x2="${gridRight + 22}" y2="${GY + 192}" stroke="${C.line}"/>
-<text x="${BX}" y="${GY + 2}" font-family="${MONO}" font-size="11" letter-spacing="2" fill="${C.muted}">LANGUAGES · BY BYTES</text>
-<g clip-path="url(#bar)">${bar}</g>
-${legend}
-</svg>`;
-
-fs.mkdirSync(OUT.split('/').slice(0, -1).join('/') || '.', { recursive: true });
-fs.writeFileSync(OUT, svg);
-console.log(`telemetry: ${total} contributions, ${active} active days, streak ${best}, ${repoCount} repos, langs ${top.map(([n, f]) => n + ' ' + (f * 100).toFixed(1) + '%').join(', ')}`);
+fs.mkdirSync(OUT_DIR, { recursive: true });
+fs.writeFileSync(path.join(OUT_DIR, 'telemetry-dark.svg'), render('dark', data), 'utf8');
+fs.writeFileSync(path.join(OUT_DIR, 'telemetry-light.svg'), render('light', data), 'utf8');
+console.log(`telemetry updated: ${total} contribs, ${active} active, ${best}d streak, ${repoCount} repos | ${top.map(([n, f]) => `${n} ${(f * 100).toFixed(1)}%`).join(', ')}`);
