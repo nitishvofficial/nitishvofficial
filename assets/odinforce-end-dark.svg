@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 104" width="1200" height="104" role="img" aria-label="Built with precision. Verified by tests.">
+  <defs>
+    <linearGradient id="el-dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#EAB308" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#EAB308" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="104" rx="12" fill="#070B14"/>
+  <rect x="10" y="10" width="1180" height="84" rx="8" fill="none" stroke="#1E2D45" stroke-width="1"/>
+  <rect x="240" y="26" width="720" height="1.5" fill="url(#el-dark)"/>
+  <text x="600" y="57" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" letter-spacing="4" fill="#EAB308">BUILT WITH PRECISION  ·  VERIFIED BY TESTS</text>
+  <text x="600" y="79" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="2.4" fill="#94A3B8">NITISH RAJ  //  APPLIED AI  ·  BACKEND  ·  CLOUD  //  2026</text>
+</svg>
