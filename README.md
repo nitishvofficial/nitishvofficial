@@ -7,11 +7,13 @@
 <p align="center">
   <a href="https://github.com/nitishvofficial"><img src="https://img.shields.io/badge/GitHub-nitishvofficial-161B22?style=flat-square&logo=github&logoColor=E6EDF3&labelColor=0D1117&color=2EA043" alt="GitHub" /></a>
   &nbsp;
+  <a href="https://www.linkedin.com/in/vellanki-nitish-bala-souri-raj-0377b0368/"><img src="https://img.shields.io/badge/LinkedIn-Nitish_Raj-161B22?style=flat-square&labelColor=0D1117&color=1F6FEB" alt="LinkedIn" /></a>
+  &nbsp;
   <a href="mailto:nitishvellanki@outlook.com"><img src="https://img.shields.io/badge/Email-nitishvellanki%40outlook.com-161B22?style=flat-square&labelColor=0D1117&color=8A6D1F" alt="Email" /></a>
 </p>
 
 <p align="center">
-  <sub>LinkedIn: <i>add URL</i> &nbsp;·&nbsp; Portfolio: <i>add URL</i> &nbsp;·&nbsp; Resume: <i>add URL</i></sub>
+  <sub>Portfolio: <i>add URL</i> &nbsp;·&nbsp; Resume: <i>add URL</i></sub>
 </p>
 
 ---
